@@ -43,6 +43,7 @@ export interface BloodRequest {
   createdAt: string;
   updatedAt: string;
 }
+
 export interface BloodInventory {
   bloodType: BloodType;
   quantity: number;
