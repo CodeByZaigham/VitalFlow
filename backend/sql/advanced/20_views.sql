@@ -1,3 +1,7 @@
+-- ==========================================
+-- 20_VIEWS.sql
+-- Views (virtual tables) for clean reporting
+-- ==========================================
 USE blood_donation_db;
 
 -- 1) Available donors with account email (LEFT JOIN)

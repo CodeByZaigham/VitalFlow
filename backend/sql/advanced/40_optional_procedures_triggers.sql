@@ -86,6 +86,7 @@ DELIMITER ;
 -- VALUES (1, 'Ali', 'A+', 1, CURDATE());
 -- SELECT * FROM blood_inventory WHERE blood_type='A+';
 
+
 -- ---------- (C) Trigger: mark donor unavailable + update last donation date ----------
 DELIMITER $$
 
