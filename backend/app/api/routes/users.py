@@ -19,6 +19,7 @@ def _row_to_out(row) -> UserOut:
         created_at=row["created_at"],
     )
 
+
 @router.get("", response_model=list[UserOut])
 def get_all_users(
     _admin=Depends(get_admin_user),
@@ -29,6 +30,7 @@ def get_all_users(
     rows = cur.fetchall() or []
     cur.close()
     return [_row_to_out(r) for r in rows]
+
 
 @router.get("/{user_id}", response_model=UserOut)
 def get_user_by_id(
@@ -47,6 +49,7 @@ def get_user_by_id(
     if not row:
         raise HTTPException(status_code=404, detail="User not found")
     return _row_to_out(row)
+
 
 @router.put("/{user_id}", response_model=UserOut)
 def update_user(
@@ -93,6 +96,7 @@ def update_user(
         return _row_to_out(row)
     finally:
         cur.close()
+
 
 @router.delete("/{user_id}")
 def delete_user(

@@ -28,6 +28,7 @@ def get_all_inventory(
     cur.close()
     return [_row_to_out(r) for r in rows]
 
+
 @router.get("/{blood_type}", response_model=InventoryOut)
 def get_inventory_by_type(
     blood_type: BloodType,
@@ -41,6 +42,7 @@ def get_inventory_by_type(
     if not row:
         raise HTTPException(status_code=404, detail="Blood type not found")
     return _row_to_out(row)
+
 
 @router.put("/{blood_type}", response_model=InventoryOut)
 def update_inventory(
@@ -69,6 +71,7 @@ def update_inventory(
     row = cur.fetchone()
     cur.close()
     return _row_to_out(row)
+
 
 @router.get("/stats")
 def inventory_stats(

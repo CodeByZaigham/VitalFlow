@@ -15,6 +15,7 @@ from app.utils.dependencies import get_db, get_current_user, get_admin_user
 
 router = APIRouter(prefix="/requests", tags=["requests"])
 
+
 def _row_to_out(row) -> BloodRequestOut:
     return BloodRequestOut(
         id=str(row["id"]),
@@ -29,6 +30,7 @@ def _row_to_out(row) -> BloodRequestOut:
         created_at=row["created_at"],
         updated_at=row.get("updated_at"),
     )
+
 
 @router.get("", response_model=list[BloodRequestOut])
 def get_all_requests(
@@ -85,6 +87,7 @@ def get_user_requests(
     cur.close()
     return [_row_to_out(r) for r in rows]
 
+
 @router.post("", response_model=BloodRequestOut, status_code=status.HTTP_201_CREATED)
 def create_request(
     payload: BloodRequestCreate,
@@ -129,6 +132,7 @@ def create_request(
     if not row:
         raise HTTPException(status_code=500, detail="Failed to create request")
     return _row_to_out(row)
+
 
 @router.put("/{request_id}/status", response_model=BloodRequestOut)
 def update_request_status(
@@ -205,6 +209,7 @@ def update_request_status(
         raise
     finally:
         cur.close()
+
 
 @router.delete("/{request_id}", status_code=status.HTTP_204_NO_CONTENT)
 def delete_request(
