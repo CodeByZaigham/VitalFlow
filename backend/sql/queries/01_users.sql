@@ -19,7 +19,7 @@ WHERE id = @user_id;
 SET @email := 'test@gmail.com';
 SELECT id, email, password, name, role, created_at, updated_at
 FROM users
-WHERE email = @email
+WHERE email = @email;
 
 -- 4) Create user (password should be bcrypt-hashed in app)
 SET @email := 'newuser@example.com';
