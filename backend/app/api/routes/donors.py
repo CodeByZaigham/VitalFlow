@@ -10,21 +10,23 @@ from app.utils.dependencies import get_db, get_current_user, get_admin_user
 
 router = APIRouter(prefix="/donors", tags=["donors"])
 
+
 def _row_to_out(row) -> DonorOut:
-     return DonorOut(
-          id=str(row["id"]),
-          user_id=str(row["user_id"]) if row.get("user_id") is not None else None,
-          name=row["name"],
-          age=row["age"],
-          blood_type=row["blood_type"],
-          gender=row["gender"],
-          health_status=row["health_status"],
-          city=row["city"],
-          phone=row["phone"],
-          last_donation_date=row.get("last_donation_date"),
-          is_available=bool(row["is_available"]),
-          created_at=row["created_at"],
-     )
+    return DonorOut(
+        id=str(row["id"]),
+        user_id=str(row["user_id"]) if row.get("user_id") is not None else None,
+        name=row["name"],
+        age=row["age"],
+        blood_type=row["blood_type"],
+        gender=row["gender"],
+        health_status=row["health_status"],
+        city=row["city"],
+        phone=row["phone"],
+        last_donation_date=row.get("last_donation_date"),
+        is_available=bool(row["is_available"]),
+        created_at=row["created_at"],
+    )
+
 
 @router.get("", response_model=list[DonorOut])
 def get_all_donors(
@@ -58,6 +60,7 @@ def get_all_donors(
     cur.close()
     return [_row_to_out(r) for r in rows]
 
+
 @router.get("/{donor_id}", response_model=DonorOut)
 def get_donor_by_id(
     donor_id: int,
@@ -75,6 +78,7 @@ def get_donor_by_id(
     if not row:
         raise HTTPException(status_code=404, detail="Donor not found")
     return _row_to_out(row)
+
 
 @router.post("", response_model=DonorOut, status_code=status.HTTP_201_CREATED)
 def create_donor(
@@ -123,6 +127,7 @@ def create_donor(
     if not row:
         raise HTTPException(status_code=500, detail="Failed to create donor")
     return _row_to_out(row)
+
 
 @router.put("/{donor_id}", response_model=DonorOut)
 def update_donor(
@@ -180,6 +185,7 @@ def update_donor(
     cur.close()
     return _row_to_out(row)
 
+
 @router.delete("/{donor_id}")
 def delete_donor(
     donor_id: int,
@@ -205,4 +211,3 @@ def delete_donor(
     cur.close()
     cur2.close()
     return {"success": True, "message": "Donor deleted"}
-

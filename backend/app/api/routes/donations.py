@@ -12,6 +12,7 @@ from app.utils.dependencies import get_admin_user, get_db
 
 router = APIRouter(prefix="/donations", tags=["donations"])
 
+
 def _row_to_out(row) -> DonationOut:
     return DonationOut(
         id=str(row["id"]),
@@ -22,6 +23,7 @@ def _row_to_out(row) -> DonationOut:
         donation_date=row["donation_date"],
         created_at=row["created_at"],
     )
+
 
 @router.get("", response_model=list[DonationOut])
 def get_all_donations(
@@ -58,6 +60,7 @@ def get_all_donations(
     cur.close()
     return [_row_to_out(r) for r in rows]
 
+
 @router.get("/{donation_id}", response_model=DonationOut)
 def get_donation_by_id(
     donation_id: int,
@@ -75,6 +78,7 @@ def get_donation_by_id(
         raise HTTPException(status_code=404, detail="Donation not found")
     return _row_to_out(row)
 
+
 @router.get("/donor/{donor_id}", response_model=list[DonationOut])
 def get_donations_by_donor(
     donor_id: int,
@@ -89,6 +93,7 @@ def get_donations_by_donor(
     rows = cur.fetchall()
     cur.close()
     return [_row_to_out(r) for r in rows]
+
 
 @router.post("", response_model=DonationOut, status_code=status.HTTP_201_CREATED)
 def create_donation(
@@ -136,6 +141,7 @@ def create_donation(
     row = cur.fetchone()
     cur.close()
     return _row_to_out(row)
+
 
 @router.get("/stats")
 def donation_stats(
